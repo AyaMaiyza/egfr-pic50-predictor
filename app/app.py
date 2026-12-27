@@ -72,6 +72,16 @@ def band_for(sim, err):
 
 fb, model, train_fp, card, err = load_everything()
 
+_HEADER = os.path.join(ASSETS, "header.png")
+if os.path.isfile(_HEADER):
+    # width= and use_container_width= swapped roles across Streamlit
+    # releases; try the current spelling and fall back rather than let the
+    # banner take down the page it decorates.
+    try:
+        st.image(_HEADER, width="stretch")
+    except Exception:
+        st.image(_HEADER, use_container_width=True)
+
 tab_predict, tab_why = st.tabs(["Predict", "Why these numbers"])
 
 with tab_predict:
@@ -126,15 +136,24 @@ with tab_predict:
             out = pd.DataFrame(rows)
             st.dataframe(out, use_container_width=True, hide_index=True)
 
-            shown = out["measured error (RMSE)"].notna().sum()
-            if shown < len(out):
+            # Count only compounds that were actually predicted. A SMILES
+            # that could not be parsed has no band either, but it is not a
+            # compound outside the measured similarity range, and saying so
+            # would miscount the warning.
+            predicted = out["pIC50"].notna()
+            n_pred = int(predicted.sum())
+            bands = out["measured error (RMSE)"] if \
+                "measured error (RMSE)" in out.columns else None
+            n_band = int(bands[predicted].notna().sum()) if bands is not None \
+                else 0
+            if n_pred and n_band < n_pred:
                 st.warning(
-                    "%d of %d compounds fall outside the similarity range "
-                    "where this model's error has been measured. For those, "
-                    "the prediction is shown without an error band because "
-                    "there is no honest figure to quote - not because the "
-                    "prediction is precise."
-                    % (int(len(out) - shown), len(out)))
+                    "%d of %d predicted compounds fall outside the similarity "
+                    "range where this model's error has been measured. For "
+                    "those, the prediction is shown without an error band "
+                    "because there is no honest figure to quote - not because "
+                    "the prediction is precise."
+                    % (n_pred - n_band, n_pred))
 
             st.info(
                 "An error of RMSE r means a typical prediction is wrong by "
