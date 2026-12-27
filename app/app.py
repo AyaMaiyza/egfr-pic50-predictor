@@ -173,6 +173,12 @@ query's. Error falls as similarity rises:
 
     if err is not None:
         show = err.copy()
+        # Display only. The stored table's final edge is 1.01 so that a
+        # similarity of exactly 1.0 falls inside the last bin; written that
+        # way it reads like a similarity above 1, which cannot happen.
+        # band_for() reads the real edges from err, not from this copy.
+        show["sim_bin"] = show["sim_bin"].str.replace(
+            "1.01)", "1.0]", regex=False)
         show.columns = ["similarity to training set", "compounds",
                         "RMSE", "MAE"]
         st.dataframe(show, use_container_width=True, hide_index=True)
