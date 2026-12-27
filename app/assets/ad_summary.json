@@ -1,0 +1,14 @@
+{
+  "n_test": 1844,
+  "overall": {
+    "R2": 0.5913319572858695,
+    "RMSE": 0.8174441044385177,
+    "MAE": 0.6316673445414022
+  },
+  "max_tanimoto_median": 0.7272727489471436,
+  "spearman_abserror_vs_similarity": -0.30591380016101366,
+  "spearman_abserror_vs_leverage": 0.07942369139567099,
+  "h_star": 0.06819109840751326,
+  "n_structural_outliers": 64,
+  "n_response_outliers": 14
+}

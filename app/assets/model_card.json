@@ -1,0 +1,13 @@
+{
+  "model": "XGBoost, tuned, descriptors + ECFP4",
+  "split": "scaffold-aware (Bemis-Murcko groups held out whole)",
+  "n_train": 7347,
+  "n_test": 1844,
+  "test_RMSE": 0.8174441044385177,
+  "test_R2": 0.5913319572858695,
+  "test_MAE": 0.6316673445414022,
+  "target": "EGFR (CHEMBL203), human",
+  "units": "pIC50 (-log10 M)",
+  "data_source": "ChEMBL 37, retrieved 2026-12-24",
+  "note": "Reported error is the measured error of this model on held-out compounds in the same similarity band as the query, not a confidence interval."
+}
